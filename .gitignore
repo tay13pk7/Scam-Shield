@@ -31,3 +31,9 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Secrets and private data
+.env
+.env.*
+secrets/
+private-data/
