@@ -7,6 +7,8 @@ import java.net.http.HttpTimeoutException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -30,7 +32,9 @@ import org.springframework.core.io.Resource;
 class ScamCheckEvaluationTest {
 
 	private static final Path CASES_FILE = Path.of("evals", "cases.csv");
-	private static final Path REPORT_FILE = Path.of("evals", "report.csv");
+	private static final Path REPORT_DIRECTORY = Path.of("evals", "reports");
+	private static final DateTimeFormatter REPORT_TIMESTAMP =
+			DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss-SSS");
 	private static final long REQUEST_DELAY_MS = 500;
 	private static final int MAX_ATTEMPTS = 3;
 
@@ -112,12 +116,22 @@ class ScamCheckEvaluationTest {
 
 		double averageTimeMs = cases.isEmpty() ? 0
 				: (double) totalTimeNanos / cases.size() / 1_000_000;
-		Path reportPath = REPORT_FILE.toAbsolutePath().normalize();
-		Files.createDirectories(reportPath.getParent());
+		Files.createDirectories(REPORT_DIRECTORY);
+		Path reportPath = uniqueReportPath().toAbsolutePath().normalize();
 		Files.write(reportPath, formatCsv(results).getBytes(StandardCharsets.UTF_8));
 		String report = formatReport(cases.size(), correct, scamsCaught, genuineMarkedScam,
 				notSureCount, errors, averageTimeMs, failedCases, reportPath);
 		System.out.print(report);
+	}
+
+	private Path uniqueReportPath() {
+		String timestamp = LocalDateTime.now().format(REPORT_TIMESTAMP);
+		Path reportPath = REPORT_DIRECTORY.resolve("report-" + timestamp + ".csv");
+		int suffix = 2;
+		while (Files.exists(reportPath)) {
+			reportPath = REPORT_DIRECTORY.resolve("report-" + timestamp + "-" + suffix++ + ".csv");
+		}
+		return reportPath;
 	}
 
 	private ScamCheckResponse checkWithRetry(String message) throws InterruptedException {
