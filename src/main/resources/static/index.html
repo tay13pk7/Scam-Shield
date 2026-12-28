@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#f5f7fb">
+	<title>Scam Shield — Think before you trust</title>
+	<style>
+		:root {
+			font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+			color: #152238;
+			background: #f5f7fb;
+			font-synthesis: none;
+			text-rendering: optimizeLegibility;
+			-webkit-font-smoothing: antialiased;
+			-moz-osx-font-smoothing: grayscale;
+			--ink: #152238;
+			--muted: #64748b;
+			--line: #e4e9f1;
+			--blue: #295de5;
+			--blue-dark: #1948c4;
+		}
+
+		* { box-sizing: border-box; }
+
+		body {
+			min-width: 320px;
+			min-height: 100vh;
+			margin: 0;
+			background:
+				radial-gradient(ellipse at 50% -18%, #dce8ff 0, transparent 47%),
+				#f5f7fb;
+		}
+
+		button, textarea { font: inherit; }
+		button:focus-visible, textarea:focus-visible {
+			outline: 3px solid #8db1ff;
+			outline-offset: 3px;
+		}
+
+		.topbar {
+			height: 76px;
+			display: flex;
+			align-items: center;
+			border-bottom: 1px solid #e8edf5;
+			background: #ffffffc9;
+			backdrop-filter: blur(14px);
+		}
+
+		.topbar-inner, main, footer {
+			width: min(100% - 40px, 760px);
+			margin-inline: auto;
+		}
+
+		.brand { display: flex; align-items: center; gap: 11px; }
+		.brand-mark {
+			width: 38px;
+			height: 38px;
+			display: grid;
+			place-items: center;
+			border-radius: 12px;
+			background: #e9efff;
+			color: var(--blue);
+		}
+		.brand-name { font-size: 15px; font-weight: 750; letter-spacing: -.025em; }
+		.brand-caption { margin-top: 2px; color: var(--muted); font-size: 11px; }
+
+		main { padding-top: clamp(42px, 8vw, 78px); padding-bottom: 36px; }
+		.hero { max-width: 600px; margin: 0 auto 30px; text-align: center; }
+		.eyebrow {
+			display: inline-flex;
+			align-items: center;
+			gap: 7px;
+			margin-bottom: 16px;
+			color: var(--blue);
+			font-size: 12px;
+			font-weight: 750;
+			letter-spacing: .1em;
+			text-transform: uppercase;
+		}
+		.eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: #38a783; }
+		h1 {
+			margin: 0;
+			color: #12213b;
+			font-size: clamp(34px, 7vw, 52px);
+			font-weight: 760;
+			letter-spacing: -.055em;
+			line-height: 1.08;
+		}
+		.hero-copy {
+			max-width: 510px;
+			margin: 16px auto 0;
+			color: #65748b;
+			font-size: 16px;
+			line-height: 1.65;
+		}
+
+		.panel {
+			overflow: hidden;
+			border: 1px solid #e4e9f1;
+			border-radius: 20px;
+			background: white;
+			box-shadow: 0 18px 55px #20375b12, 0 2px 6px #20375b08;
+		}
+		.panel-heading {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			padding: 23px 26px 18px;
+		}
+		.section-title { margin: 0; font-size: 15px; font-weight: 720; letter-spacing: -.015em; }
+		.step { color: #8a97aa; font-size: 11px; font-weight: 700; letter-spacing: .09em; }
+		.entry-area { padding: 0 26px 25px; }
+		.field-label {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 10px;
+			margin-bottom: 9px;
+			color: #33425a;
+			font-size: 13px;
+			font-weight: 650;
+		}
+		#char-count { color: #8a97aa; font-size: 12px; font-weight: 500; }
+		textarea {
+			display: block;
+			width: 100%;
+			min-height: 178px;
+			padding: 16px;
+			border: 1px solid #dce3ed;
+			border-radius: 12px;
+			background: #fbfcfe;
+			color: var(--ink);
+			font-size: 14px;
+			line-height: 1.65;
+			resize: vertical;
+			transition: border-color .16s, box-shadow .16s, background .16s;
+		}
+		textarea::placeholder { color: #9aa6b8; }
+		textarea:focus { border-color: #80a2ff; background: white; box-shadow: 0 0 0 4px #376ef016; outline: 0; }
+
+		.privacy-note {
+			display: flex;
+			align-items: flex-start;
+			gap: 10px;
+			margin-top: 13px;
+			padding: 12px 13px;
+			border: 1px solid #f3e7c7;
+			border-radius: 10px;
+			background: #fffaf0;
+			color: #735a25;
+			font-size: 12px;
+			line-height: 1.55;
+		}
+		.privacy-note svg { flex: 0 0 auto; margin-top: 1px; }
+
+		.actions { display: flex; align-items: center; gap: 12px; margin-top: 17px; }
+		.submit-button {
+			min-height: 48px;
+			display: inline-flex;
+			flex: 1;
+			align-items: center;
+			justify-content: center;
+			gap: 9px;
+			padding: 11px 18px;
+			border: 0;
+			border-radius: 11px;
+			background: var(--blue);
+			box-shadow: 0 5px 12px #295de52c;
+			color: white;
+			font-size: 14px;
+			font-weight: 700;
+			cursor: pointer;
+			transition: background .16s, transform .16s, box-shadow .16s;
+		}
+		.submit-button:hover:not(:disabled) {
+			transform: translateY(-1px);
+			background: var(--blue-dark);
+			box-shadow: 0 7px 16px #295de538;
+		}
+		.submit-button:disabled { cursor: wait; opacity: .8; }
+		.clear-button {
+			min-height: 44px;
+			padding: 8px 13px;
+			border: 1px solid #e1e7f0;
+			border-radius: 10px;
+			background: white;
+			color: #65748b;
+			font-size: 13px;
+			font-weight: 620;
+			cursor: pointer;
+		}
+		.clear-button:hover { background: #f8faff; color: #33425a; }
+		.spinner {
+			width: 16px;
+			height: 16px;
+			border: 2px solid #ffffff70;
+			border-top-color: white;
+			border-radius: 50%;
+			animation: spin .7s linear infinite;
+		}
+		.spinner[hidden] { display: none; }
+		@keyframes spin { to { transform: rotate(360deg); } }
+
+		.feedback { padding: 0 26px; }
+		#status {
+			min-height: 0;
+			margin: 0;
+			color: #64748b;
+			font-size: 13px;
+			text-align: center;
+		}
+		#status:not(:empty) { padding: 0 0 20px; }
+		#error {
+			margin: 0 0 20px;
+			padding: 12px 14px;
+			border: 1px solid #f2d5d5;
+			border-radius: 10px;
+			background: #fff6f5;
+			color: #a13333;
+			font-size: 13px;
+			line-height: 1.5;
+		}
+		#error[hidden], #result[hidden] { display: none; }
+
+		.result-card {
+			margin: 0 26px 26px;
+			overflow: hidden;
+			border: 1px solid #e3e9f1;
+			border-radius: 15px;
+			background: #fbfcfe;
+			animation: arrive .25s ease-out;
+		}
+		@keyframes arrive {
+			from { transform: translateY(6px); opacity: 0; }
+			to { transform: translateY(0); opacity: 1; }
+		}
+		.result-top {
+			display: flex;
+			align-items: center;
+			gap: 14px;
+			padding: 20px;
+			border-bottom: 1px solid #e7ecf3;
+		}
+		.verdict-icon {
+			width: 43px;
+			height: 43px;
+			display: grid;
+			flex: 0 0 auto;
+			place-items: center;
+			border-radius: 13px;
+			background: #edf2ff;
+			color: #315ed1;
+		}
+		.verdict-symbol { font-size: 23px; font-weight: 750; line-height: 1; }
+		.result-card[data-verdict="SCAM"] .verdict-icon { background: #fff0ef; color: #c33b36; }
+		.result-card[data-verdict="SAFE"] .verdict-icon { background: #eaf8f1; color: #21865e; }
+		.result-card[data-verdict="NOT_SURE"] .verdict-icon { background: #fff6e8; color: #a66a13; }
+		.result-kicker { margin: 0 0 4px; color: #8793a5; font-size: 10px; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; }
+		.result-title { margin: 0; color: #192944; font-size: 19px; font-weight: 730; letter-spacing: -.025em; }
+		.result-summary { margin: 5px 0 0; color: #6b788c; font-size: 12px; line-height: 1.45; }
+		.result-content { display: grid; gap: 0; padding: 3px 20px 8px; }
+		.detail { padding: 15px 0; }
+		.detail + .detail { border-top: 1px solid #e9edf3; }
+		.detail-label { margin: 0 0 6px; color: #6b788c; font-size: 11px; font-weight: 720; letter-spacing: .07em; text-transform: uppercase; }
+		.detail-value { margin: 0; color: #293950; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; white-space: pre-wrap; }
+		.risk-row { display: flex; align-items: center; gap: 9px; }
+		.risk-chip {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			padding: 5px 9px;
+			border: 1px solid #e3e8f0;
+			border-radius: 999px;
+			background: white;
+			color: #48566b;
+			font-size: 12px;
+			font-weight: 700;
+		}
+		.risk-dot { width: 7px; height: 7px; border-radius: 50%; background: #96a1b1; }
+		.risk-chip[data-risk="HIGH"] .risk-dot { background: #d54e47; }
+		.risk-chip[data-risk="MEDIUM"] .risk-dot { background: #d99126; }
+		.risk-chip[data-risk="LOW"] .risk-dot { background: #2f9b70; }
+		.risk-explainer { color: #8995a6; font-size: 12px; }
+		.result-disclaimer {
+			margin: 0;
+			padding: 12px 20px;
+			border-top: 1px solid #e7ecf3;
+			background: #f5f7fb;
+			color: #768398;
+			font-size: 11px;
+			line-height: 1.5;
+		}
+
+		footer {
+			padding: 2px 0 32px;
+			color: #8b96a7;
+			font-size: 11px;
+			line-height: 1.6;
+			text-align: center;
+		}
+
+		@media (max-width: 540px) {
+			.topbar { height: 66px; }
+			.topbar-inner, main, footer { width: min(100% - 28px, 760px); }
+			main { padding-top: 38px; }
+			.hero { margin-bottom: 23px; }
+			.hero-copy { font-size: 14px; }
+			.panel { border-radius: 16px; }
+			.panel-heading { padding: 19px 17px 15px; }
+			.entry-area { padding: 0 17px 20px; }
+			.feedback { padding-inline: 17px; }
+			.result-card { margin: 0 17px 18px; }
+			.result-top { padding: 16px; }
+			.result-content { padding-inline: 16px; }
+			.result-disclaimer { padding-inline: 16px; }
+			textarea { min-height: 155px; }
+			.actions { align-items: stretch; }
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			*, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+		}
+	</style>
+</head>
+<body>
+<header class="topbar">
+	<div class="topbar-inner">
+		<div class="brand" aria-label="Scam Shield">
+			<div class="brand-mark" aria-hidden="true">
+				<svg width="21" height="23" viewBox="0 0 24 26" fill="none">
+					<path d="M12 1.8 21 5v6.2c0 6.1-3.8 10.5-9 13-5.2-2.5-9-6.9-9-13V5l9-3.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+					<path d="m8.2 12.5 2.4 2.4 5.3-5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+				</svg>
+			</div>
+			<div>
+				<div class="brand-name">Scam Shield</div>
+				<div class="brand-caption">A moment to check. A little more peace of mind.</div>
+			</div>
+		</div>
+	</div>
+</header>
+
+<main>
+	<section class="hero">
+		<div class="eyebrow"><span class="eyebrow-dot"></span> Message safety check</div>
+		<h1>Pause before<br>you trust.</h1>
+		<p class="hero-copy">Paste a suspicious message and get a quick explanation of warning signs and safer next steps.</p>
+	</section>
+
+	<section class="panel" aria-labelledby="entry-title">
+		<div class="panel-heading">
+			<h2 class="section-title" id="entry-title">Check a message</h2>
+			<span class="step">YOUR MESSAGE · 01</span>
+		</div>
+		<div class="entry-area">
+			<form id="check-form">
+				<label class="field-label" for="message">
+					<span>Paste the message text</span>
+					<span id="char-count">0 / 10,000</span>
+				</label>
+				<textarea id="message" name="message" required maxlength="10000"
+						  placeholder="Paste the message you want to check…" autocomplete="off"></textarea>
+				<div class="privacy-note">
+					<svg width="16" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+						<path d="M10 2 17 5v4.8c0 4.2-2.7 6.9-7 8.7-4.3-1.8-7-4.5-7-8.7V5l7-3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+						<path d="M10 6.2v4.2m0 2.8h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+					</svg>
+					<span><strong>Keep sensitive details out.</strong> Never paste OTPs, passwords, full account numbers, or personal information.</span>
+				</div>
+				<div class="actions">
+					<button class="submit-button" id="submit-button" type="submit">
+						<span class="spinner" id="spinner" hidden aria-hidden="true"></span>
+						<svg id="submit-icon" width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+							<path d="M8.2 2.7h3.6l.6 2 1.5.9 2-.4 1.8 3.1-1.4 1.6v1.8l1.4 1.6-1.8 3.1-2-.4-1.5.9-.6 2H8.2l-.6-2-1.5-.9-2 .4-1.8-3.1 1.4-1.6v-1.8L2.3 8.3l1.8-3.1 2 .4 1.5-.9.6-2Z" transform="translate(0 -1)" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+							<circle cx="10" cy="10" r="2.6" stroke="currentColor" stroke-width="1.4"/>
+						</svg>
+						<span id="button-label">Check for warning signs</span>
+					</button>
+					<button class="clear-button" id="clear-button" type="button">Clear</button>
+				</div>
+			</form>
+		</div>
+
+		<div class="feedback">
+			<p id="status" role="status" aria-live="polite"></p>
+			<p id="error" role="alert" hidden></p>
+		</div>
+
+		<section class="result-card" id="result" aria-live="polite" hidden>
+			<div class="result-top">
+				<div class="verdict-icon" id="verdict-icon" aria-hidden="true">
+					<span class="verdict-symbol" id="verdict-symbol"></span>
+				</div>
+				<div>
+					<p class="result-kicker">Your check is ready</p>
+					<h2 class="result-title" id="verdict-title"></h2>
+					<p class="result-summary" id="verdict-summary"></p>
+				</div>
+			</div>
+			<div class="result-content">
+				<div class="detail">
+					<p class="detail-label">Risk indicator</p>
+					<div class="risk-row">
+						<span class="risk-chip" id="risk-chip"><span class="risk-dot"></span><span id="risk"></span></span>
+						<span class="risk-explainer">AI-estimated signal, not certainty</span>
+					</div>
+				</div>
+				<div class="detail">
+					<p class="detail-label">What stood out</p>
+					<p class="detail-value" id="reason"></p>
+				</div>
+				<div class="detail">
+					<p class="detail-label">A safer next step</p>
+					<p class="detail-value" id="next-step"></p>
+				</div>
+			</div>
+			<p class="result-disclaimer">This is an AI assessment, not proof that a message is safe or fraudulent. Verify independently through an official channel.</p>
+		</section>
+	</section>
+</main>
+
+<footer>Scam Shield can help spot warning signs, but your bank or service provider is the authority on your account.</footer>
+
+<script>
+	const form = document.getElementById("check-form");
+	const messageInput = document.getElementById("message");
+	const button = document.getElementById("submit-button");
+	const buttonLabel = document.getElementById("button-label");
+	const submitIcon = document.getElementById("submit-icon");
+	const spinner = document.getElementById("spinner");
+	const charCount = document.getElementById("char-count");
+	const status = document.getElementById("status");
+	const error = document.getElementById("error");
+	const result = document.getElementById("result");
+	const clearButton = document.getElementById("clear-button");
+	let timerId;
+
+	const verdicts = {
+		SCAM: {
+			title: "This may be a scam",
+			summary: "The message has warning signs worth taking seriously.",
+			symbol: "!"
+		},
+		SAFE: {
+			title: "No obvious warning signs",
+			summary: "The check did not find clear scam indicators. This is not a guarantee of safety.",
+			symbol: "✓"
+		},
+		NOT_SURE: {
+			title: "We couldn’t tell for sure",
+			summary: "There isn’t enough clear information to make a confident assessment.",
+			symbol: "?"
+		}
+	};
+
+	messageInput.addEventListener("input", () => {
+		charCount.textContent = `${messageInput.value.length.toLocaleString()} / 10,000`;
+	});
+
+	clearButton.addEventListener("click", () => {
+		messageInput.value = "";
+		charCount.textContent = "0 / 10,000";
+		result.hidden = true;
+		error.hidden = true;
+		status.textContent = "";
+		messageInput.focus();
+	});
+
+	form.addEventListener("submit", async (event) => {
+		event.preventDefault();
+		button.disabled = true;
+		buttonLabel.textContent = "Checking…";
+		submitIcon.hidden = true;
+		spinner.hidden = false;
+		result.hidden = true;
+		error.hidden = true;
+
+		const startedAt = Date.now();
+		const updateTimer = () => {
+			status.textContent = `Checking your message · ${Math.floor((Date.now() - startedAt) / 1000)} sec`;
+		};
+		updateTimer();
+		timerId = window.setInterval(updateTimer, 250);
+
+		try {
+			const response = await fetch("/api/check", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ message: messageInput.value })
+			});
+			if (!response.ok) {
+				throw new Error("The check couldn’t be completed.");
+			}
+
+			const data = await response.json();
+			const verdictKey = Object.hasOwn(verdicts, data.verdict) ? data.verdict : "NOT_SURE";
+			const verdict = verdicts[verdictKey];
+			const riskValue = typeof data.risk === "string" ? data.risk.trim().toUpperCase() : "UNKNOWN";
+
+			result.dataset.verdict = verdictKey;
+			document.getElementById("verdict-title").textContent = verdict.title;
+			document.getElementById("verdict-summary").textContent = verdict.summary;
+			document.getElementById("verdict-symbol").textContent = verdict.symbol;
+			document.getElementById("risk").textContent =
+				riskValue === "UNKNOWN" ? "Not available" : riskValue.charAt(0) + riskValue.slice(1).toLowerCase();
+			document.getElementById("risk-chip").dataset.risk =
+				["LOW", "MEDIUM", "HIGH"].includes(riskValue) ? riskValue : "UNKNOWN";
+			document.getElementById("reason").textContent =
+				typeof data.reason === "string" && data.reason.trim() ? data.reason : "No additional details were returned.";
+			document.getElementById("next-step").textContent =
+				typeof data.nextStep === "string" && data.nextStep.trim()
+					? data.nextStep : "Verify through an official channel before taking action.";
+			result.hidden = false;
+			status.textContent = `Ready · checked in ${((Date.now() - startedAt) / 1000).toFixed(1)} sec`;
+		} catch {
+			status.textContent = "";
+			error.textContent = "We couldn’t check your message right now. The service may be busy—please try again shortly.";
+			error.hidden = false;
+		} finally {
+			window.clearInterval(timerId);
+			button.disabled = false;
+			buttonLabel.textContent = "Check for warning signs";
+			submitIcon.hidden = false;
+			spinner.hidden = true;
+		}
+	});
+</script>
+</body>
+</html>
