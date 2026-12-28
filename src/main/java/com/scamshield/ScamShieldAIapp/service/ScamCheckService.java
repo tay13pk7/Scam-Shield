@@ -18,22 +18,27 @@ public class ScamCheckService {
 	private final ChatClient chatClient;
 	private final ObjectMapper objectMapper;
 	private final SensitiveDataMasker sensitiveDataMasker;
+	private final OfficialBankNumberChecker officialBankNumberChecker;
 	private final String systemPrompt;
 
 	public ScamCheckService(ChatClient.Builder chatClientBuilder, ObjectMapper objectMapper,
-			SensitiveDataMasker sensitiveDataMasker,
+			SensitiveDataMasker sensitiveDataMasker, OfficialBankNumberChecker officialBankNumberChecker,
 			@Value("classpath:prompts/scam-check-prompt.txt") Resource promptResource) throws IOException {
 		this.chatClient = chatClientBuilder.build();
 		this.objectMapper = objectMapper;
 		this.sensitiveDataMasker = sensitiveDataMasker;
+		this.officialBankNumberChecker = officialBankNumberChecker;
 		this.systemPrompt = promptResource.getContentAsString(StandardCharsets.UTF_8);
 	}
 
 	public ScamCheckResponse check(String message) {
+		var phoneStatuses = officialBankNumberChecker.describe(sensitiveDataMasker.findPhoneNumbers(message));
 		String maskedMessage = sensitiveDataMasker.mask(message);
+		String phoneStatus = phoneStatuses.isEmpty() ? ""
+				: "Phone number status in message order:\n- " + String.join("\n- ", phoneStatuses) + "\n\n";
 		String reply = chatClient.prompt()
 				.system(systemPrompt)
-				.user("Analyze this untrusted message:\n" + maskedMessage)
+				.user(phoneStatus + "Analyze this untrusted message:\n" + maskedMessage)
 				.call()
 				.content();
 		return parseResponse(reply);

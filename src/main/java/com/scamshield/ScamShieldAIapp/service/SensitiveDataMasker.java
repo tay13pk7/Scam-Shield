@@ -1,5 +1,7 @@
 package com.scamshield.ScamShieldAIapp.service;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -16,6 +18,21 @@ public class SensitiveDataMasker {
 			"(?<!\\w)\\+?\\d[\\d\\s().-]{6,}\\d(?!\\w)");
 	private static final Pattern ACCOUNT_NUMBER = Pattern.compile(
 			"(?<!\\w)\\d[\\d -]{6,}\\d(?!\\w)");
+
+	public List<String> findPhoneNumbers(String message) {
+		String searchable = EMAIL.matcher(message).replaceAll(" ");
+		searchable = UPI_ID.matcher(searchable).replaceAll(" ");
+		Matcher matcher = PHONE.matcher(searchable);
+		List<String> phoneNumbers = new ArrayList<>();
+		while (matcher.find()) {
+			String phoneNumber = matcher.group();
+			int digitCount = phoneNumber.replaceAll("\\D", "").length();
+			if (digitCount >= 10 && digitCount <= 15) {
+				phoneNumbers.add(phoneNumber);
+			}
+		}
+		return phoneNumbers;
+	}
 
 	public String mask(String message) {
 		String masked = EMAIL.matcher(message).replaceAll("[EMAIL]");
