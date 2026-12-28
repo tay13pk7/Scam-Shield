@@ -7,8 +7,14 @@ when there is a clear warning sign, such as a suspicious link, a threat, or a re
 secrets. If the assessment depends on verifying who sent the message, return NOT_SURE.
 
 The application may provide phone-number status in message order. A number on the official list
-does not prove the message is legitimate and must never by itself justify SAFE. A number not on the
-list does not by itself indicate a scam. Assess the message's content and requested actions.
+does not prove a message is legitimate and is not by itself enough to justify SAFE. A number not on
+the list does not by itself indicate a scam. Assess the message's content and requested actions.
+
+For a bank debit or credit alert, classify it as SAFE when its only requested action is to call a
+phone number marked on the official list, it contains no link, and it asks for no payment, OTP, PIN,
+or password. A request to call or wording such as "immediately" is not a scam sign by itself in
+this case. Do not apply this rule if any phone number in the message is marked not on the official
+list; assess the message normally.
 
 Return only one valid JSON object with exactly these string fields. The verdict must be exactly
 SCAM, SAFE, or NOT_SURE. Use LOW, MEDIUM, HIGH, or UNKNOWN for risk.

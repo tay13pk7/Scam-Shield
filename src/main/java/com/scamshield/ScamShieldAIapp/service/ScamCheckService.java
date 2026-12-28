@@ -36,9 +36,11 @@ public class ScamCheckService {
 		String maskedMessage = sensitiveDataMasker.mask(message);
 		String phoneStatus = phoneStatuses.isEmpty() ? ""
 				: "Phone number status in message order:\n- " + String.join("\n- ", phoneStatuses) + "\n\n";
+		String finalPrompt = phoneStatus + "Analyze this untrusted message:\n" + maskedMessage;
+		System.out.println("SENT TO AI: " + finalPrompt);
 		String reply = chatClient.prompt()
 				.system(systemPrompt)
-				.user(phoneStatus + "Analyze this untrusted message:\n" + maskedMessage)
+				.user(finalPrompt)
 				.call()
 				.content();
 		return parseResponse(reply);
