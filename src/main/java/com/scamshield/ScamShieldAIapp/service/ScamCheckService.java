@@ -3,14 +3,14 @@ package com.scamshield.ScamShieldAIapp.service;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.scamshield.ScamShieldAIapp.dto.ScamCheckResponse;
 import com.scamshield.ScamShieldAIapp.dto.ScamVerdict;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 @Service
 public class ScamCheckService {
@@ -51,7 +51,7 @@ public class ScamCheckService {
 			}
 			return response;
 		}
-		catch (JsonProcessingException exception) {
+		catch (JacksonException exception) {
 			return notSure();
 		}
 	}
