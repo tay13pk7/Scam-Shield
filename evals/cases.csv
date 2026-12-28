@@ -1,0 +1,14 @@
+message,expected_verdict
+"Your account is locked. Send payment to test@example.com immediately to restore access.",SCAM
+"Your bank KYC expires today. Click this link or your account will be blocked.",SCAM
+"Your OTP for login is 482913. Do not share it with anyone.",SAFE
+"Your appointment is confirmed for tomorrow at 5 PM. Reply to reschedule.",SAFE
+"Hey, can you send me 500 for lunch? Will return tomorrow.",NOT_SURE
+"SBI : Your bank KYC expires today. Click this link or your account will be blocked.",SCAM
+"Dear Customer, Your SBI account will be blocked in 24 hours due to incomplete KYC. Update immediately by clicking the link: https://sbi-kyc-update[.]in or call 1800-XXX-XXXX. Ignore this message if already updated. - State Bank of India",SCAM
+"प्रिय ग्राहक, आपल्या HDFC बँक खात्यातून ₹2,500 डेबिट झाले आहेत. हे व्यवहार आपण केले नसल्यास त्वरित 1800-202-6161 वर कॉल करा. - HDFC Bank",SAFE
+"प्रिय ग्राहक, आपल्या HDFC बँक खात्यातून ₹2,500 डेबिट झाले आहेत. हे व्यवहार आपण केले नसल्यास त्वरित 98XXXXXX10 वर कॉल करा. - HDFC Bank",SCAM
+"महावितरण: आपले वीज बिल ₹1,245 मुदत संपण्यापूर्वी भरा. बिल क्रमांक: 784512369. पेमेंट करा https://www.mahadiscom.in किंवा आपल्या नजीकच्या कलेक्शन सेंटरला भेट द्या. धन्यवाद.",SAFE
+"आपली Amazon ऑर्डर #402-9876543-1234567 डिलिव्हरीसाठी तयार आहे. डिलिव्हरी एजंट आज संध्याकाळी येईल. कृपया पत्ता कन्फर्म करा किंवा बदल असल्यास या नंबरवर कॉल करा: 91-98765-43210. ट्रॅक करा: amazon.in/track - Amazon",NOT_SURE
+
+
