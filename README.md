@@ -1,27 +1,51 @@
 # Scam Shield
 
-Scam Shield helps identify common scam indicators in messages and payment screenshots. Its AI
-results are guidance only, not proof that a message or payment is genuine.
+**Pause before you trust.** Scam Shield checks messages for common scam signals and gives people
+a reason to verify before they act. Its result is guidance, not proof that a message or payment is
+genuine.
 
-## How it works
+## What it does
 
-`POST /api/check` masks detected phone numbers, account numbers, UPI IDs, and email addresses
-before asking the configured chat model to assess the message. The home page provides a simple
-interface for this check.
+- Check a message at `POST /api/check` or paste it into the home page.
+- Optionally check a payment screenshot at `POST /api/check-screenshot`.
+- Ask the AI for a risk verdict, reason, and next step. Screenshot checks return flags and always
+  recommend checking the transaction in your bank app.
 
-`POST /api/check-screenshot` sends a PNG/JPG image to the configured vision model to extract
-transaction details, then checks them for configured red flags. It stores only a hash of each UTR
-in H2; screenshot checking is experimental.
+## How a message is checked
+
+Scam Shield checks phone numbers against a configured list of official numbers, masks detected
+phone numbers and other sensitive patterns, then asks the AI to assess the message.
+
+```mermaid
+flowchart LR
+    A[Message] --> B[Official number check]
+    B --> C[Mask sensitive details]
+    C --> D[AI model]
+    D --> E[Verdict and guidance]
+```
+
+The official-number check adds whether each detected phone number is on the configured list. It
+does not prove that the message itself is from that organization.
+
+## Tech stack
+
+- Java 25
+- Spring Boot 4.2.1 and Spring AI 2.1.1
+- Maven wrapper
+- NVIDIA's OpenAI-compatible API for chat checks
+- H2 database for hashes of previously seen screenshot UTRs
+
+The chat model currently set in `application.properties` is
+`thinkingmachines/inkling-2-mini`.
 
 ## Setup and run
 
-Java 25 is required. Set `NVIDIA_API_KEY` in the project-root `.env` file or as an environment
-variable. `.env` is ignored by Git. The message-check model is configured in
-`src/main/resources/application.properties`.
+You need Java 25 and an `NVIDIA_API_KEY` to use the AI message checker. Set it as an environment
+variable or in the project-root `.env` file. The `.env` file is ignored by Git; do not commit
+secrets.
 
-Screenshot checking is experimental and requires the optional `NVIDIA_VISION_MODEL` environment
-variable. If it is unset, the app still starts and the screenshot endpoint reports that it is not
-configured.
+`NVIDIA_VISION_MODEL` is optional. The app starts without it, but screenshot checks return a
+“not configured” response until it is set.
 
 Run the app from the project root:
 
@@ -31,27 +55,49 @@ Run the app from the project root:
 
 Open `http://localhost:8080/`.
 
-## Evaluation
+## Run evaluations
 
-Put evaluation inputs in `evals/cases.csv`, then run:
+The evaluation runner reads `evals/cases.csv`, sends the messages to the configured chat model,
+and creates a new timestamped CSV in `evals/reports` for each run.
 
 ```powershell
 .\mvnw.cmd -Dtest=ScamCheckEvaluationTest -DrunEvals=true test
 ```
 
-Each run writes a timestamped CSV report under `evals/reports`.
+## Evaluation history
 
-| Evaluation set | Correct |
+| Set | Correct |
 |---|---:|
 | v1 | 8/11 |
 | v2 | 9/11 |
-| New set of 15 | 13/15 |
+| New set | 13/15 |
+| All 26 cases | 22/26 |
 
-Average time on the last run was about 37 seconds. The evaluation sets differ, so these scores
-are not directly comparable.
+The sets differ, so their scores are not directly comparable.
+
+### Two models on the same 26 cases
+
+One run was made with each model. Results can vary between runs.
+
+| Model | Correct | Scams caught | Scams marked SAFE | Genuine messages marked SCAM | Errors | Average time |
+|---|---:|---:|---:|---:|---:|---:|
+| `nvidia/nemotron-3.5-lightning-30b-a3b` | 22/26 | 10/12 | 1 | 0 | 0 | 28 s |
+| `thinkingmachines/inkling-2-mini` | 18/26 | 10/12 | 0 | 0 | 1 (503) | 14 s |
+
+## What we learned
+
+- Setting temperature to 0 did not make repeated results identical.
+- Free models can be retired, so a model that works today may not be available later.
+- Adding a Java check for configured official phone numbers helped with a bank-alert case.
 
 ## Limitations
 
-AI verdicts can be incorrect or vary between runs. A `NO_RED_FLAGS` screenshot result does not
-confirm that a payment is genuine; always verify transactions in your bank app. Do not paste OTPs,
-passwords, or sensitive personal information into the checker.
+- The evaluation set is small, and the prompt was tuned after reviewing earlier failures. The
+  results do not prove how well the app will work on new messages.
+- Screenshot checking is experimental and has not worked reliably. It needs the optional
+  `NVIDIA_VISION_MODEL`; the code checks extracted fields for issues such as an unexpected amount,
+  a future date, or a repeated UTR. Only a UTR hash is stored in H2.
+- Free NVIDIA model endpoints are for testing, not production use.
+- AI can be wrong or uncertain. Never treat a message verdict or a screenshot with no flags as
+  proof of safety or payment. Verify through official channels, and do not paste OTPs, passwords,
+  or sensitive personal information.
