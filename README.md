@@ -77,11 +77,12 @@ The sets differ, so their scores are not directly comparable.
 
 ### Two models on the same 26 cases
 
-One run was made with each model. Results can vary between runs.
+One result is shown per model. Repeat runs can vary; the NVIDIA figures below are from its latest
+run.
 
 | Model | Correct | Scams caught | Scams marked SAFE | Genuine messages marked SCAM | Errors | Average time |
 |---|---:|---:|---:|---:|---:|---:|
-| `nvidia/nemotron-3.5-lightning-30b-a3b` | 22/26 | 10/12 | 1 | 0 | 0 | 28 s |
+| `nvidia/nemotron-3.5-lightning-30b-a3b` | 22/26 | 11/12 | 0 | 0 | 0 | 25 s |
 | `thinkingmachines/inkling-2-mini` | 18/26 | 10/12 | 0 | 0 | 1 (503) | 14 s |
 
 ## What we learned

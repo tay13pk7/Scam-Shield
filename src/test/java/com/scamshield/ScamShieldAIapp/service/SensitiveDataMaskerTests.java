@@ -1,7 +1,10 @@
 package com.scamshield.ScamShieldAIapp.service;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
@@ -15,8 +18,27 @@ class SensitiveDataMaskerTests {
 
 		assertTrue(masked.contains("[PHONE]"));
 		assertTrue(masked.contains("[ACCOUNT]"));
+		assertEquals(List.of("+1 (202) 555-0144"),
+				masker.findPhoneNumbers("Call +1 (202) 555-0144."));
 		assertFalse(masked.contains("202) 555-0144"));
 		assertFalse(masked.contains("1234567890123456"));
+	}
+
+	@Test
+	void treatsReferenceNumbersAsAccountsRatherThanPhones() {
+		String message = "UPI Ref: 624819302761";
+
+		assertTrue(masker.findPhoneNumbers(message).isEmpty());
+		assertEquals("UPI Ref: [ACCOUNT]", masker.mask(message));
+	}
+
+	@Test
+	void recognizesIndianMobileAndTollFreeNumbers() {
+		String message = "9876500010, 91-98765-43210, 1800-202-6161, 1800 11 2211, 18002026161";
+
+		assertEquals(List.of("9876500010", "91-98765-43210", "1800-202-6161",
+				"1800 11 2211", "18002026161"), masker.findPhoneNumbers(message));
+		assertEquals("[PHONE], [PHONE], [PHONE], [PHONE], [PHONE]", masker.mask(message));
 	}
 
 	@Test
