@@ -15,9 +15,13 @@ in H2; screenshot checking is experimental.
 
 ## Setup and run
 
-Set `NVIDIA_API_KEY` and `NVIDIA_VISION_MODEL` in the project-root `.env` file or as environment
-variables. `.env` is ignored by Git. The message-check model is configured in
+Java 25 is required. Set `NVIDIA_API_KEY` in the project-root `.env` file or as an environment
+variable. `.env` is ignored by Git. The message-check model is configured in
 `src/main/resources/application.properties`.
+
+Screenshot checking is experimental and requires the optional `NVIDIA_VISION_MODEL` environment
+variable. If it is unset, the app still starts and the screenshot endpoint reports that it is not
+configured.
 
 Run the app from the project root:
 

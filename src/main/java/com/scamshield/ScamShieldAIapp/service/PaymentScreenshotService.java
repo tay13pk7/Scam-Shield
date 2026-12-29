@@ -65,6 +65,10 @@ public class PaymentScreenshotService {
 		return checks.evaluate(parsed, expectedAmount, duplicateUtr, LocalDate.now());
 	}
 
+	public boolean isVisionModelConfigured() {
+		return visionModel != null && !visionModel.isBlank();
+	}
+
 	private PaymentScreenshotExtraction parse(String reply) {
 		if (reply == null || reply.isBlank()) {
 			return null;

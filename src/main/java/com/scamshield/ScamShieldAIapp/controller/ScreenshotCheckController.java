@@ -33,6 +33,10 @@ public class ScreenshotCheckController {
 	public ScreenshotCheckResponse checkScreenshot(
 			@RequestPart("image") MultipartFile image,
 			@RequestParam(required = false) BigDecimal expectedAmount) throws IOException {
+		if (!paymentScreenshotService.isVisionModelConfigured()) {
+			throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
+					"Screenshot checking is not configured: NVIDIA_VISION_MODEL is not set");
+		}
 		if (image.isEmpty()) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Image file is required");
 		}
