@@ -1,10 +1,10 @@
-package com.scamshield.ScamShieldAIapp.service;
+package com.scamshield.ScamShieldAIapp.service.message;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
-import com.scamshield.ScamShieldAIapp.dto.ScamCheckResponse;
-import com.scamshield.ScamShieldAIapp.dto.ScamVerdict;
+import com.scamshield.ScamShieldAIapp.dto.message.ScamCheckResponse;
+import com.scamshield.ScamShieldAIapp.dto.message.ScamVerdict;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;

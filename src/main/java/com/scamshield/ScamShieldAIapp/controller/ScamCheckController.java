@@ -1,8 +1,8 @@
 package com.scamshield.ScamShieldAIapp.controller;
 
-import com.scamshield.ScamShieldAIapp.dto.ScamCheckRequest;
-import com.scamshield.ScamShieldAIapp.dto.ScamCheckResponse;
-import com.scamshield.ScamShieldAIapp.service.ScamCheckService;
+import com.scamshield.ScamShieldAIapp.dto.message.ScamCheckRequest;
+import com.scamshield.ScamShieldAIapp.dto.message.ScamCheckResponse;
+import com.scamshield.ScamShieldAIapp.service.message.ScamCheckService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;

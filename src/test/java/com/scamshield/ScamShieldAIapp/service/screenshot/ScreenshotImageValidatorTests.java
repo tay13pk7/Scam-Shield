@@ -1,4 +1,4 @@
-package com.scamshield.ScamShieldAIapp.service;
+package com.scamshield.ScamShieldAIapp.service.screenshot;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;

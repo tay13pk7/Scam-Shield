@@ -16,9 +16,9 @@ import java.util.Locale;
 import java.util.Map;
 
 import com.openai.errors.OpenAIServiceException;
-import com.scamshield.ScamShieldAIapp.dto.ScamCheckResponse;
-import com.scamshield.ScamShieldAIapp.dto.ScamVerdict;
-import com.scamshield.ScamShieldAIapp.service.ScamCheckService;
+import com.scamshield.ScamShieldAIapp.dto.message.ScamCheckResponse;
+import com.scamshield.ScamShieldAIapp.dto.message.ScamVerdict;
+import com.scamshield.ScamShieldAIapp.service.message.ScamCheckService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.springframework.ai.chat.client.ChatClient;

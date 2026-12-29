@@ -1,4 +1,4 @@
-package com.scamshield.ScamShieldAIapp.service;
+package com.scamshield.ScamShieldAIapp.service.message;
 
 import java.util.ArrayList;
 import java.util.List;

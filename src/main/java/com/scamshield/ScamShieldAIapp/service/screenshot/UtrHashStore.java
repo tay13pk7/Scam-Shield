@@ -1,4 +1,4 @@
-package com.scamshield.ScamShieldAIapp.service;
+package com.scamshield.ScamShieldAIapp.service.screenshot;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;

@@ -1,4 +1,4 @@
-package com.scamshield.ScamShieldAIapp.dto;
+package com.scamshield.ScamShieldAIapp.dto.message;
 
 public enum ScamVerdict {
 	SCAM,

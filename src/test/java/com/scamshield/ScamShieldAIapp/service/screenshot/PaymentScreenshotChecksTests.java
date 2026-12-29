@@ -1,4 +1,4 @@
-package com.scamshield.ScamShieldAIapp.service;
+package com.scamshield.ScamShieldAIapp.service.screenshot;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -6,8 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-import com.scamshield.ScamShieldAIapp.dto.PaymentScreenshotExtraction;
-import com.scamshield.ScamShieldAIapp.dto.ScreenshotVerdict;
+import com.scamshield.ScamShieldAIapp.dto.screenshot.PaymentScreenshotExtraction;
+import com.scamshield.ScamShieldAIapp.dto.screenshot.ScreenshotVerdict;
 import org.junit.jupiter.api.Test;
 
 class PaymentScreenshotChecksTests {

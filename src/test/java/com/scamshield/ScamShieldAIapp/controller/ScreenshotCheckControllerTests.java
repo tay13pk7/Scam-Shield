@@ -5,8 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-import com.scamshield.ScamShieldAIapp.service.PaymentScreenshotService;
-import com.scamshield.ScamShieldAIapp.service.ScreenshotImageValidator;
+import com.scamshield.ScamShieldAIapp.service.screenshot.PaymentScreenshotService;
+import com.scamshield.ScamShieldAIapp.service.screenshot.ScreenshotImageValidator;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;

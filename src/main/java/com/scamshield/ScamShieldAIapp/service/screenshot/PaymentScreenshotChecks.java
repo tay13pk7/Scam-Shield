@@ -1,4 +1,4 @@
-package com.scamshield.ScamShieldAIapp.service;
+package com.scamshield.ScamShieldAIapp.service.screenshot;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -10,9 +10,9 @@ import java.util.Locale;
 import java.util.Optional;
 import java.util.regex.Pattern;
 
-import com.scamshield.ScamShieldAIapp.dto.PaymentScreenshotExtraction;
-import com.scamshield.ScamShieldAIapp.dto.ScreenshotCheckResponse;
-import com.scamshield.ScamShieldAIapp.dto.ScreenshotVerdict;
+import com.scamshield.ScamShieldAIapp.dto.screenshot.PaymentScreenshotExtraction;
+import com.scamshield.ScamShieldAIapp.dto.screenshot.ScreenshotCheckResponse;
+import com.scamshield.ScamShieldAIapp.dto.screenshot.ScreenshotVerdict;
 import org.springframework.stereotype.Component;
 
 @Component

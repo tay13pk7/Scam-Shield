@@ -1,4 +1,4 @@
-package com.scamshield.ScamShieldAIapp.service;
+package com.scamshield.ScamShieldAIapp.service.screenshot;
 
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -6,8 +6,8 @@ import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.util.Optional;
 
-import com.scamshield.ScamShieldAIapp.dto.PaymentScreenshotExtraction;
-import com.scamshield.ScamShieldAIapp.dto.ScreenshotCheckResponse;
+import com.scamshield.ScamShieldAIapp.dto.screenshot.PaymentScreenshotExtraction;
+import com.scamshield.ScamShieldAIapp.dto.screenshot.ScreenshotCheckResponse;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.openai.OpenAiChatOptions;
 import org.springframework.beans.factory.annotation.Value;

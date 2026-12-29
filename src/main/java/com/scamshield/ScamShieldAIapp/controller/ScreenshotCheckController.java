@@ -3,9 +3,9 @@ package com.scamshield.ScamShieldAIapp.controller;
 import java.io.IOException;
 import java.math.BigDecimal;
 
-import com.scamshield.ScamShieldAIapp.dto.ScreenshotCheckResponse;
-import com.scamshield.ScamShieldAIapp.service.PaymentScreenshotService;
-import com.scamshield.ScamShieldAIapp.service.ScreenshotImageValidator;
+import com.scamshield.ScamShieldAIapp.dto.screenshot.ScreenshotCheckResponse;
+import com.scamshield.ScamShieldAIapp.service.screenshot.PaymentScreenshotService;
+import com.scamshield.ScamShieldAIapp.service.screenshot.ScreenshotImageValidator;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.PostMapping;

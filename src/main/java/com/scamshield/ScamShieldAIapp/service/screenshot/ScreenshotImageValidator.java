@@ -1,4 +1,4 @@
-package com.scamshield.ScamShieldAIapp.service;
+package com.scamshield.ScamShieldAIapp.service.screenshot;
 
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
