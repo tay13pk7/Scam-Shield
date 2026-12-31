@@ -21,7 +21,7 @@ public class PingController {
 	public PingResponse ping() {
 		long startTime = System.nanoTime();
 		String answer = chatClient.prompt()
-				.user("Who is Taylor Swift?")
+				.user("What do you know about ScamShield?")
 				.call()
 				.content();
 		long timeTakenMs = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - startTime);
