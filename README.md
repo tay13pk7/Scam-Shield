@@ -98,7 +98,6 @@ run.
 - Screenshot checking is experimental and has not worked reliably. It needs the optional
   `NVIDIA_VISION_MODEL`; the code checks extracted fields for issues such as an unexpected amount,
   a future date, or a repeated UTR. Only a UTR hash is stored in H2.
-- Free NVIDIA model endpoints are for testing, not production use.
 - AI can be wrong or uncertain. Never treat a message verdict or a screenshot with no flags as
   proof of safety or payment. Verify through official channels, and do not paste OTPs, passwords,
   or sensitive personal information.
